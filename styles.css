@@ -147,7 +147,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#ff5f2e 0%,#ff9a1f 55%,
 .mini b{display:block;font:500 28px var(--mono)}.mini small{color:var(--mute);font-size:13px}
 .mini .i{margin-left:auto;font-size:34px;color:var(--green)}
 .big{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:56px 0}
-.big b{display:block;font:500 clamp(30px,3.4vw,44px) var(--mono);color:var(--teal);line-height:1.2}
+.big b{display:block;font:500 clamp(30px,3.4vw,44px) var(--mono);line-height:1.2;background-image:linear-gradient(90deg,#f2542d 0%,#ff9e2c 50%,#ffce54 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .big small{color:#46556a;font-size:13px}
 .final{padding:100px 0 110px}
 .cta-card{max-width:1020px;margin:0 auto;text-align:center;padding:72px 40px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(180deg,#0b1320,#09101b)}
