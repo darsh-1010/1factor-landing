@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
   const bad =
     !d.company || !d.name || !d.product || !d.turnover ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ||
-    !/^[0-9+()\-\s]{7,20}$/.test(d.phone) ||
+    !/^[0-9+\(\)\s\-]{7,20}$/.test(d.phone) ||
     !(Number(d.amount) > 0) || !body.consent;
   if (bad) return res.status(400).json({ error: 'invalid' });
 
