@@ -3,11 +3,11 @@ const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
 
 /* services — exact copy from the original */
 const SVC=[
-['globe','International Trade Finance &amp; Forfaiting','Export Finance','Pre and post-shipment international trade finance with non-recourse forfaiting of export receivables — connected to a global network of 75+ factoring agencies and lending institutions.',['Up to 90% of invoice value','Non-recourse','25+ countries']],
-['ship','Reverse Factoring &amp; PID Discounting','Import Finance','Reverse factoring and Purchase Invoice Discounting for importers — pay suppliers on time against shipping documents, with flexible repayment cycles and multi-currency settlement.',['Zero collateral options','Multi-currency settlement','LC-backed']],
+['globe','International Trade Finance &amp; Forfaiting','Export Finance','Post-shipment international trade finance with non-recourse factoring &amp; forfaiting of export receivables — connected to a global network of 75+ factoring agencies and lending institutions.',['Up to 90% of invoice value','Non-recourse','25+ countries']],
+['ship','Reverse Factoring &amp; PID Discounting','Import Finance','Reverse factoring and Purchase Invoice Discounting for importers — pay suppliers in advance against shipping documents, with flexible repayment cycles and multi-currency settlement.',['Zero collateral options','Multi-currency settlement']],
 ['file','PO Funding &amp; Domestic Purchase Bill Discounting','Vendor Finance','Fulfil large orders without depleting cash reserves — funding against confirmed purchase orders and domestic purchase bills, with direct-to-supplier escrow payments.',['Up to 100% order coverage','Direct supplier escrow','PO-backed']],
 ['trend','Revolving Credit Line','Unsecured Working Capital Finance','Flexible liquidity reserves for scaling inventory, operational overheads and market expansion — without pledging fixed assets.',['No collateral','Revolving drawdown','Fast sanctions']],
-['building','Institutional Exchange Bidding','TReDS Finance Limit','Unified gateway to competitive multi-financier bidding across TReDS exchanges (TReDS/RXIL/Invoicemart/DTXL) for MSME receivables — collateral-free.',['MSME &amp; seller-centric','Multi-bank bidding','No collateral']],
+['building','Institutional Exchange Bidding','Vendor Finance','Unified gateway to competitive multi-financier bidding across TReDS exchanges (TReDS/RXIL/Invoicemart/DTXL) for MSME receivables — collateral-free.',['MSME &amp; seller-centric','Multi-bank bidding','No collateral']],
 ['zap','Cash-flow Underwritten Capital','Revenue Backed Finance','Limits underwritten against your business revenues and cash flows — GST sales turnover, banking turnover and receivables — instead of fixed-asset collateral.',['GST &amp; bank turnover','No fixed-asset collateral','Digital underwriting']],
 ['truck','Warehouse Financing &amp; Repo','Inventory Finance','Unlock the capital locked in your stock — warehouse financing, Sales / Repurchase (Repo) &amp; Enhanced Repo finance, and revolving lines of credit against inventory.',['Warehouse financing','Repo &amp; Enhanced Repo','Revolving lines']],
 ['layers','360° Trade Infrastructure','SC Orbit','Trade Credit Insurance [TCI], Marine Insurance, FX hedging, Warehousing &amp; Logistic supply chain.',['End-to-end OS','Insurance &amp; FX','China Desk']]];
@@ -17,9 +17,17 @@ $('#svc').innerHTML=SVC.map((s,i)=>`<div class="card tilt rv" style="--i:${i%4}"
 (()=>{const b=$('#burger'),l=$('.links'),t=v=>{l.classList.toggle('open',v);b.classList.toggle('x',v);b.setAttribute('aria-expanded',v)};
   b.addEventListener('click',()=>t(!l.classList.contains('open')));l.addEventListener('click',e=>{if(e.target.tagName==='A')t(false)})})();
 
-/* currency ticker */
-(()=>{const FX=[['USD/JPY','149.86','+0.18'],['EUR/INR','90.45','+0.09'],['CNY/USD','0.1386','-0.02'],['EUR/USD','1.0842','+0.12'],['USD/INR','83.42','+0.08'],['GBP/USD','1.2718','-0.05'],['USD/AED','3.6725','+0.01']];
-  const h=FX.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b><em class="${f[2][0]=='-'?'dn':'up'}">${f[2]}%</em></div>`).join('');
+/* currency ticker: live rates, falling back to a static snapshot if the API is unreachable */
+(async()=>{
+  const FALLBACK=[['USD/JPY','149.86'],['EUR/INR','90.45'],['CNY/USD','0.1386'],['EUR/USD','1.0842'],['USD/INR','83.42'],['GBP/USD','1.2718'],['USD/AED','3.6725']];
+  let FX=FALLBACK;
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD'),j=await r.json();
+    if(j.result==='success'){const x=j.rates;FX=[
+      ['USD/JPY',x.JPY.toFixed(2)],['EUR/INR',(x.INR/x.EUR).toFixed(2)],['CNY/USD',(1/x.CNY).toFixed(4)],
+      ['EUR/USD',(1/x.EUR).toFixed(4)],['USD/INR',x.INR.toFixed(2)],['GBP/USD',(1/x.GBP).toFixed(4)],['USD/AED',x.AED.toFixed(4)]]}
+  }catch{}
+  const h=FX.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
   $('#tk').innerHTML=h;$('#tk2').innerHTML=h})();
 
 /* expanding slides */
