@@ -43,6 +43,31 @@ $('#svc').innerHTML=SVC.map((s,i)=>`<div class="card tilt rv" style="--i:${i%4}"
   go(0);tick();
 })();
 
+/* hero float cards: rotate through live product tickets every minute */
+(()=>{
+  const DEALS=[
+    ['Export Finance','Sanctioned','₹25 Cr','Sanctions up to ₹25 Crore'],
+    ['Import Finance','Approved','₹50 Cr','Credit limits up to ₹50 Crore'],
+    ['Vendor Finance','Funded','₹10 Cr','PO funding up to ₹10 Crore'],
+    ['Unsecured Working Capital','Sanctioned','₹5 Cr','Credit limits up to ₹5 Crore'],
+    ['TReDS Finance','Live','₹5 Cr','Invoice financing up to ₹5 Crore'],
+    ['Revenue Backed Finance','Disbursed','₹3 Cr','Funding up to ₹3 Crore'],
+    ['Inventory Finance','Sanctioned','₹25 Cr','Limits up to ₹25 Crore'],
+    ['SC Orbit','Live','360°','360° trade solutions'],
+  ];
+  const f1=$('#f1'),f2=$('#f2');
+  if(!f1||!f2) return;
+  let i=0;
+  const paint=(el,d)=>{el.classList.add('swap');setTimeout(()=>{
+    el.innerHTML=`<em>${d[0]}</em><span class="tag">${d[1]}</span><b>${d[2]}</b>${d[3]}`;
+    el.classList.remove('swap')},300)};
+  const next=()=>{paint(f1,DEALS[i%DEALS.length]);paint(f2,DEALS[(i+1)%DEALS.length]);i=(i+2)%DEALS.length};
+  f1.innerHTML=`<em>${DEALS[0][0]}</em><span class="tag">${DEALS[0][1]}</span><b>${DEALS[0][2]}</b>${DEALS[0][3]}`;
+  f2.innerHTML=`<em>${DEALS[1][0]}</em><span class="tag">${DEALS[1][1]}</span><b>${DEALS[1][2]}</b>${DEALS[1][3]}`;
+  i=2;
+  setInterval(next,60000);
+})();
+
 /* mouse-driven 3D depth in hero */
 (()=>{const h=$('#hero'),fl=$$('.float'),st=$$('.stat');
   h.addEventListener('mousemove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
