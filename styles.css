@@ -107,7 +107,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#ff5f2e 0%,#ff9a1f 55%,
 /* expanding slides (service showcase) */
 .acc{display:flex;gap:10px;height:480px;margin-top:22px;perspective:1600px}
 .pn{position:relative;flex:1;min-width:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:#08111e;transform:translateZ(-60px) rotateY(var(--ry,0deg));transition:flex .8s cubic-bezier(.77,0,.18,1),transform .8s cubic-bezier(.77,0,.18,1),border-color .4s;transform-style:preserve-3d}
-.pn .bg{position:absolute;inset:-4%;background-size:cover;background-position:var(--bp,center);filter:grayscale(1) brightness(.35);transition:filter .8s,transform 1.4s cubic-bezier(.2,.8,.2,1);transform:scale(1.15)}
+.pn .bg{position:absolute;inset:-4%;background-size:cover;background-position:var(--bp,center);filter:grayscale(.6);transition:filter .8s,transform 1.4s cubic-bezier(.2,.8,.2,1);transform:scale(1.15)}
 .pn:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(3,8,17,.55),transparent 35%,rgba(3,8,17,.92));pointer-events:none}
 .pn .t{position:absolute;z-index:2;top:22px;left:22px;right:22px;font:600 15px/1.25 Outfit;color:#e8eef7;display:flex;gap:10px;align-items:center}
 .pn .t .i{color:var(--teal);font-size:18px}
@@ -121,7 +121,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#ff5f2e 0%,#ff9a1f 55%,
 .pn.on .body{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
 .pn:not(.on) .t span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .pn:not(.on) .t{flex-direction:column;align-items:flex-start}
-.pn:not(.on):hover .bg{filter:grayscale(.6) brightness(.5)}
+.pn:not(.on):hover .bg{filter:grayscale(.2)}
 .accbar{display:flex;gap:8px;margin-top:18px}.accbar i{height:3px;flex:1;border-radius:3px;background:#122033;overflow:hidden;position:relative}
 .accbar i:after{content:"";position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:left}
 .accbar i.on:after{animation:fill 5s linear forwards}@keyframes fill{to{transform:scaleX(1)}}
