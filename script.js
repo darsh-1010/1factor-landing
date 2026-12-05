@@ -33,7 +33,7 @@ $('#svc').innerHTML=SVC.map((s,i)=>`<div class="card tilt rv" style="--i:${i%4}"
 /* expanding slides */
 (()=>{
   const acc=$('#acc'),bar=$('#accbar'),imgs=['assets/port.jpg','assets/containers.jpg'];
-  acc.innerHTML=SVC.map((s,i)=>`<div class="pn" style="--ry:${i<4?4:-4}deg"><div class="bg" style="background-image:url(${imgs[i%2]});--bp:${i%2?'60% center':'right center'}"></div><div class="t">${ic(s[0])}<span>${s[2]}</span></div><div class="body"><h3>${s[2]}</h3><p>${s[3]}</p><div class="chips">${s[4].map(c=>`<span>${c}</span>`).join('')}</div><a href="#contact" class="more">View &amp; Apply ${ic('arrow')}</a></div></div>`).join('');
+  acc.innerHTML=SVC.map((s,i)=>`<div class="pn" style="--ry:${i<4?4:-4}deg"><div class="bg" style="background-image:url(${imgs[i%2]});--bp:${(i*37)%100}% center"></div><div class="t">${ic(s[0])}<span>${s[2]}</span></div><div class="body"><h3>${s[2]}</h3><p>${s[3]}</p><div class="chips">${s[4].map(c=>`<span>${c}</span>`).join('')}</div><a href="#contact" class="more">View &amp; Apply ${ic('arrow')}</a></div></div>`).join('');
   bar.innerHTML=SVC.map(()=>'<i></i>').join('');
   const ps=$$('.pn',acc),bs=$$('i',bar);let cur=0,t,hold=false;
   const go=i=>{cur=i;ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.style.setProperty('--ry',(k<i?5:-5)+'deg');bs[k].classList.remove('on')});void bar.offsetWidth;bs[i].classList.add('on')};
